@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <clipPath id="body"><path d="M223.6 43.7 Q230 36 237.2 43.0 L343.1 146.4 Q356 159 363.1 175.5 L409.1 281.6 Q417 300 409.3 318.5 L368.9 415.4 Q362 432 347.4 442.5 L314.0 466.6 Q301 476 285.0 476.0 L266.8 476.0 Q256 476 246.0 471.9 L244.0 471.1 Q234 467 227.8 458.1 L108.6 287.0 Q96 269 105.1 249.0 L131.7 190.2 Q140 172 149.3 154.3 L171.5 112.2 Q179 98 189.2 85.6 Z"/></clipPath>
+    <!-- where the contour is dark (shadow side) and where it is lit -->
+    <linearGradient id="shadeSide" x1="0.15" y1="0.25" x2="0.6" y2="0.75">
+      <stop offset="0.38" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="shadowMask"><rect width="512" height="512" fill="url(#shadeSide)"/></mask>
+    <linearGradient id="litSide" x1="0.15" y1="0.25" x2="0.6" y2="0.75">
+      <stop offset="0.3" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.46" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="litMask"><rect width="512" height="512" fill="url(#litSide)"/></mask>
+    <!-- facet fills: cel shading, at most ~6% change inside a facet -->
+    <linearGradient id="fLit" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#62a5e6"/><stop offset="1" stop-color="#5b8ae1"/></linearGradient>
+    <linearGradient id="fRight" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#2148b6"/><stop offset="1" stop-color="#1840b4"/></linearGradient>
+    <linearGradient id="fMid" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#4e74cb"/><stop offset="1" stop-color="#3f66c4"/></linearGradient>
+    <linearGradient id="fDeep" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1c3a9c"/><stop offset="1" stop-color="#162a75"/></linearGradient>
+  </defs>
+
+  <g filter="url(#halo)" opacity="0.35"><path d="M223.6 43.7 Q230 36 237.2 43.0 L343.1 146.4 Q356 159 363.1 175.5 L409.1 281.6 Q417 300 409.3 318.5 L368.9 415.4 Q362 432 347.4 442.5 L314.0 466.6 Q301 476 285.0 476.0 L266.8 476.0 Q256 476 246.0 471.9 L244.0 471.1 Q234 467 227.8 458.1 L108.6 287.0 Q96 269 105.1 249.0 L131.7 190.2 Q140 172 149.3 154.3 L171.5 112.2 Q179 98 189.2 85.6 Z" fill="#2d6be0"/></g>
+
+  <g filter="url(#rough)">
+    <g clip-path="url(#body)">
+      <path d="M223.6 43.7 Q230 36 237.2 43.0 L343.1 146.4 Q356 159 363.1 175.5 L409.1 281.6 Q417 300 409.3 318.5 L368.9 415.4 Q362 432 347.4 442.5 L314.0 466.6 Q301 476 285.0 476.0 L266.8 476.0 Q256 476 246.0 471.9 L244.0 471.1 Q234 467 227.8 458.1 L108.6 287.0 Q96 269 105.1 249.0 L131.7 190.2 Q140 172 149.3 154.3 L171.5 112.2 Q179 98 189.2 85.6 Z" fill="#1c41af"/>
+      <polygon points="230,36 179,98 140,172 96,269 151,348 215,348 317,348 317,296 339,247 333,172 356,159" fill="url(#fLit)"/>
+      <polygon points="230,36 179,98 140,172 96,269 130,318 138,262 172,176 208,106 238,58" fill="#7dbaf2" opacity="0.85"/>
+      <polygon points="333,172 356,159 417,300 376,402 317,348 317,296 339,247" fill="url(#fRight)"/>
+      <polygon points="215,348 317,348 376,402 362,432 301,476 256,476 262,418" fill="url(#fMid)"/>
+      <polygon points="232,356 312,356 360,400 300,440 268,412" fill="#5e8fdc" opacity="0.55"/>
+      <polygon points="151,348 215,348 262,418 256,476 234,467" fill="url(#fDeep)"/>
+      <!-- round reflection, only ~5% brighter than its surroundings -->
+      <ellipse cx="301" cy="216" rx="30" ry="40" fill="#76adf1" opacity="0.8" transform="rotate(-15 301 216)" filter="url(#soft)"/>
+      <!-- bright broken facet edges, 7-15 px -->
+      <g fill="none" stroke="#8ccbfd" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+      <path d="M96 269 L151 348 L215 348 L317 348" stroke-dasharray="150 10 70 34 200"/>
+      <path d="M333 172 L339 247 L317 296 L317 348" stroke-dasharray="120 26 140"/>
+      <path d="M317 348 L376 402" stroke-dasharray="90 40"/>
+      <path d="M215 348 L262 418 L256 476" stroke-dasharray="110 30 90"/>
+      </g>
+      <!-- outline drawn 2x wide and clipped, so it sits inside the gem -->
+      <path d="M223.6 43.7 Q230 36 237.2 43.0 L343.1 146.4 Q356 159 363.1 175.5 L409.1 281.6 Q417 300 409.3 318.5 L368.9 415.4 Q362 432 347.4 442.5 L314.0 466.6 Q301 476 285.0 476.0 L266.8 476.0 Q256 476 246.0 471.9 L244.0 471.1 Q234 467 227.8 458.1 L108.6 287.0 Q96 269 105.1 249.0 L131.7 190.2 Q140 172 149.3 154.3 L171.5 112.2 Q179 98 189.2 85.6 Z" fill="none" stroke="#01083e" stroke-width="16" mask="url(#shadowMask)"/>
+      <path d="M223.6 43.7 Q230 36 237.2 43.0 L343.1 146.4 Q356 159 363.1 175.5 L409.1 281.6 Q417 300 409.3 318.5 L368.9 415.4 Q362 432 347.4 442.5 L314.0 466.6 Q301 476 285.0 476.0 L266.8 476.0 Q256 476 246.0 471.9 L244.0 471.1 Q234 467 227.8 458.1 L108.6 287.0 Q96 269 105.1 249.0 L131.7 190.2 Q140 172 149.3 154.3 L171.5 112.2 Q179 98 189.2 85.6 Z" fill="none" stroke="#a3e9fe" stroke-width="14" opacity="0.9" mask="url(#litMask)"/>
+    </g>
+  </g>
+</svg>
